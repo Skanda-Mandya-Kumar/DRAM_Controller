@@ -32,3 +32,17 @@ python -m unittest discover -v
 ## Scope and limitations
 
 Single bank; simplified activation, precharge and CAS timing. No refresh or JEDEC compliance. No benchmarking or hardware validation is claimed. Broader architecture features are planned, not implemented.
+
+## C++17 implementation
+
+The Python reference model remains at the repository root (`model.py`, `demo.py`, `test_model.py`). The independent C++ implementation is in `cpp/main.cpp`, with `cpp/CMakeLists.txt` for building. Both demonstrate single-bank row timing; C++ uses fixed default timing values.
+
+Requires C++17 and CMake 3.16+:
+
+```bash
+cmake -S cpp -B build
+cmake --build build
+./build/simulator
+```
+
+Alternatively use `g++ -std=c++17 -O2 cpp/main.cpp -o simulator && ./simulator`. Edit the C++ example workload in `cpp/main.cpp`. C++ build execution has not been verified.
